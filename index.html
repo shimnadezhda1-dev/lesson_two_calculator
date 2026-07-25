@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Семейный бюджет — простой учёт доходов и расходов в браузере">
+
+    <title>Семейный бюджет — главная</title>
+
+    <!-- Тема до отрисовки страницы (без мигания) -->
+    <script src="js/theme-init.js"></script>
+
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+
+<body>
+
+<!-- ==========================================
+     Шапка сайта с навигацией
+=========================================== -->
+
+<header class="site-header">
+    <div class="container">
+        <a class="logo" href="index.html"><span>💰</span> Семейный бюджет</a>
+        <nav class="site-nav">
+            <a href="index.html" class="active">Главная</a>
+            <a href="calculator.html">Калькулятор</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+<!-- ==========================================
+     Приветственный блок (hero)
+     Первое, что видит пользователь
+=========================================== -->
+
+<section class="hero">
+    <div class="hero-badge">Бесплатно • Без регистрации • В браузере</div>
+
+    <h1>Управляйте семейным бюджетом просто и наглядно</h1>
+
+    <p class="subtitle">
+        Записывайте доходы и расходы, следите за остатком
+        и процентом накоплений. Все данные хранятся
+        только на вашем устройстве.
+    </p>
+
+    <div class="hero-actions">
+        <a class="btn-primary" href="calculator.html">Начать учёт →</a>
+        <a class="btn-secondary" href="#features">Узнать больше</a>
+    </div>
+</section>
+
+
+<!-- ==========================================
+     Блок возможностей
+=========================================== -->
+
+<section class="features" id="features">
+    <h2>Что умеет калькулятор</h2>
+
+    <div class="features-grid">
+
+        <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Учёт операций</h3>
+            <p>Добавляйте доходы и расходы с категорией и описанием — всё в одной таблице.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">🧮</div>
+            <h3>Автоматический расчёт</h3>
+            <p>Итоги, остаток и процент накоплений пересчитываются сразу после каждой операции.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">💾</div>
+            <h3>Сохранение данных</h3>
+            <p>Операции не пропадут после закрытия браузера — они хранятся в LocalStorage.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">🌓</div>
+            <h3>Светлая и тёмная тема</h3>
+            <p>Переключайте оформление одной кнопкой в правом нижнем углу экрана.</p>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- ==========================================
+     Краткая инструкция
+=========================================== -->
+
+<section class="steps">
+    <h2>Как начать за 3 шага</h2>
+    <ol class="steps-list">
+        <li>Откройте страницу «Калькулятор» через кнопку выше или меню.</li>
+        <li>Добавьте первую операцию: зарплату, продукты или любой другой расход.</li>
+        <li>Следите за итогами в блоке статистики внизу страницы.</li>
+    </ol>
+</section>
+
+<footer>
+    Семейный бюджет • HTML + CSS + JavaScript • 2026
+</footer>
+
+</main>
+
+
+<!-- ==========================================
+     Кнопка переключения темы
+=========================================== -->
+
+<button
+    class="theme-toggle"
+    id="themeToggle"
+    type="button"
+    title="Переключить тему"
+    aria-label="Переключить тему">☀️</button>
+
+<script src="js/theme.js"></script>
+
+</body>
+</html>

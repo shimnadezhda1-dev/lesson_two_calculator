@@ -1,0 +1,167 @@
+/* =====================================================
+   ОБЩИЕ СТИЛИ И ТЕМЫ
+   Используются на всех страницах сайта
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Переменные светлой темы (по умолчанию) */
+
+:root {
+    --bg-page: #eef3f8;
+    --text-main: #333;
+    --text-heading: #1b3554;
+    --text-subtitle: #666;
+    --text-footer: #777;
+    --card-bg: #ffffff;
+    --card-heading: #204b74;
+    --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.1);
+    --shadow-box: 0 5px 15px rgba(0, 0, 0, 0.08);
+    --input-border: #ccc;
+    --input-bg: #ffffff;
+    --input-text: #333;
+    --table-border: #ddd;
+    --theme-btn-bg: #2b7cff;
+    --theme-btn-hover: #195fd1;
+    --accent: #2b7cff;
+    --accent-hover: #195fd1;
+    --nav-bg: rgba(255, 255, 255, 0.92);
+    --nav-border: rgba(0, 0, 0, 0.06);
+}
+
+/* Тёмная тема */
+
+[data-theme="dark"] {
+    --bg-page: #12151a;
+    --text-main: #e4e8ed;
+    --text-heading: #f0f4f8;
+    --text-subtitle: #a0aab4;
+    --text-footer: #8a939e;
+    --card-bg: #1e2329;
+    --card-heading: #7eb8ff;
+    --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.45);
+    --shadow-box: 0 5px 15px rgba(0, 0, 0, 0.35);
+    --input-border: #3d4654;
+    --input-bg: #2a3038;
+    --input-text: #e4e8ed;
+    --table-border: #3d4654;
+    --theme-btn-bg: #4a90e2;
+    --theme-btn-hover: #357abd;
+    --accent: #4a90e2;
+    --accent-hover: #357abd;
+    --nav-bg: rgba(30, 35, 41, 0.95);
+    --nav-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+    background: var(--bg-page);
+    color: var(--text-main);
+    transition: background 0.3s, color 0.3s;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 30px 30px;
+}
+
+/* Шапка сайта */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--nav-border);
+    margin-bottom: 30px;
+}
+
+.site-header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text-heading);
+    text-decoration: none;
+}
+
+.logo span {
+    margin-right: 6px;
+}
+
+.site-nav {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.site-nav a {
+    color: var(--text-subtitle);
+    text-decoration: none;
+    font-size: 15px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color: var(--accent);
+    background: rgba(43, 124, 255, 0.1);
+}
+
+.footer-link {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    color: var(--text-footer);
+    font-size: 14px;
+}
+
+/* Кнопка переключения темы — правый нижний угол */
+
+.theme-toggle {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 52px;
+    height: 52px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    background: var(--theme-btn-bg);
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    z-index: 1000;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.theme-toggle:hover {
+    background: var(--theme-btn-hover);
+    transform: scale(1.08);
+}

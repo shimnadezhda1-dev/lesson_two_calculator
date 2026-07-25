@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Калькулятор семейного бюджета — учёт доходов и расходов">
+
+    <title>Калькулятор — Семейный бюджет</title>
+
+    <!-- Тема до отрисовки страницы (без мигания) -->
+    <script src="js/theme-init.js"></script>
+
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/calculator.css">
+</head>
+
+<body>
+
+<!-- ==========================================
+     Шапка сайта с навигацией
+=========================================== -->
+
+<header class="site-header">
+    <div class="container">
+        <a class="logo" href="index.html"><span>💰</span> Семейный бюджет</a>
+        <nav class="site-nav">
+            <a href="index.html">Главная</a>
+            <a href="calculator.html" class="active">Калькулятор</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+<h1 class="page-title">💰 Калькулятор семейного бюджета</h1>
+
+<p class="page-subtitle">
+    Учитывайте доходы, расходы и автоматически рассчитывайте остаток бюджета.
+</p>
+
+
+<div class="grid">
+
+<!-- ==========================================
+     Левая карточка — форма добавления
+=========================================== -->
+
+<div class="card">
+    <h2>Добавить операцию</h2>
+
+    <label for="type">Тип операции</label>
+    <select id="type">
+        <option value="income">Доход</option>
+        <option value="expense">Расход</option>
+    </select>
+
+    <label for="category">Категория</label>
+    <input type="text" id="category" placeholder="Например: Зарплата">
+
+    <label for="description">Описание</label>
+    <input type="text" id="description" placeholder="Например: Зарплата за июнь">
+
+    <label for="amount">Сумма (руб.)</label>
+    <input type="number" id="amount" placeholder="Введите сумму" min="1">
+
+    <button id="addBtn" type="button">Добавить операцию</button>
+</div>
+
+
+<!-- ==========================================
+     Правая карточка — таблица операций
+=========================================== -->
+
+<div class="card">
+    <h2>Список операций</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Тип</th>
+                <th>Категория</th>
+                <th>Описание</th>
+                <th>Сумма</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            <!-- Заполняется JavaScript -->
+        </tbody>
+    </table>
+</div>
+
+</div>
+
+
+<!-- ==========================================
+     Блок итогов
+=========================================== -->
+
+<div class="summary">
+
+    <div class="box">
+        <h3>Общий доход</h3>
+        <div class="value green" id="incomeTotal">0 ₽</div>
+    </div>
+
+    <div class="box">
+        <h3>Общий расход</h3>
+        <div class="value red" id="expenseTotal">0 ₽</div>
+    </div>
+
+    <div class="box">
+        <h3>Остаток</h3>
+        <div class="value blue" id="balance">0 ₽</div>
+    </div>
+
+    <div class="box">
+        <h3>Накопления</h3>
+        <div class="value orange" id="savingPercent">0 %</div>
+    </div>
+
+</div>
+
+<footer>
+    <a href="index.html" class="footer-link">← Вернуться на главную</a>
+    <br><br>
+    Семейный бюджет • HTML + CSS + JavaScript
+</footer>
+
+</main>
+
+
+<!-- ==========================================
+     Кнопка переключения темы
+=========================================== -->
+
+<button
+    class="theme-toggle"
+    id="themeToggle"
+    type="button"
+    title="Переключить тему"
+    aria-label="Переключить тему">☀️</button>
+
+<script src="js/theme.js"></script>
+<script src="js/calculator.js"></script>
+
+</body>
+</html>
