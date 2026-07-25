@@ -8,10 +8,40 @@
     <title>Семейный бюджет — главная</title>
 
     <!-- Тема до отрисовки страницы (без мигания) -->
-    <script src="js/theme-init.js"></script>
+    <script>
+    (function () {
+        var savedTheme = localStorage.getItem("family_budget_theme");
+        if (savedTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+        }
+    })();
+    </script>
 
     <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/landing.css">
+
+    <!-- Стили кнопки темы в шапке (только для главной) -->
+    <style>
+    .theme-toggle-nav {
+        width: auto;
+        height: auto;
+        position: static;
+        margin: 0;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 18px;
+        box-shadow: none;
+        background: transparent;
+        color: var(--text-subtitle);
+        border: 1px solid var(--input-border);
+    }
+
+    .theme-toggle-nav:hover {
+        background: rgba(43, 124, 255, 0.1);
+        color: var(--accent);
+        transform: none;
+    }
+    </style>
 </head>
 
 <body>
@@ -26,6 +56,13 @@
         <nav class="site-nav">
             <a href="index.html" class="active">Главная</a>
             <a href="calculator.html">Калькулятор</a>
+            <!-- Переключатель темы в шапке -->
+            <button
+                class="theme-toggle theme-toggle-nav"
+                id="themeToggleNav"
+                type="button"
+                title="Переключить тему"
+                aria-label="Переключить тему">☀️</button>
         </nav>
     </div>
 </header>
@@ -113,7 +150,12 @@
 
 
 <!-- ==========================================
-     Кнопка переключения темы
+     Кнопка переключения темы (правый нижний угол)
+
+     ☀️ — сейчас светлая тема (нажмите → тёмная)
+     🌙 — сейчас тёмная тема (нажмите → светлая)
+     Выбор сохраняется в localStorage и общий
+     для главной страницы и калькулятора.
 =========================================== -->
 
 <button
@@ -123,7 +165,59 @@
     title="Переключить тему"
     aria-label="Переключить тему">☀️</button>
 
-<script src="js/theme.js"></script>
+<!-- ==========================================
+     JavaScript переключения темы (светлая / тёмная)
+
+     - data-theme="dark" на <html> включает тёмную тему
+     - ключ localStorage: family_budget_theme
+     - синхронизируются обе кнопки: в шапке и в углу
+=========================================== -->
+
+<script>
+(function () {
+    var THEME_KEY = "family_budget_theme";
+    var btnCorner = document.getElementById("themeToggle");
+    var btnNav = document.getElementById("themeToggleNav");
+    var buttons = [btnCorner, btnNav];
+
+    function setTheme(theme) {
+        if (theme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+            buttons.forEach(function (btn) {
+                if (btn) {
+                    btn.textContent = "🌙";
+                    btn.title = "Включить светлую тему";
+                }
+            });
+        } else {
+            document.documentElement.removeAttribute("data-theme");
+            buttons.forEach(function (btn) {
+                if (btn) {
+                    btn.textContent = "☀️";
+                    btn.title = "Включить тёмную тему";
+                }
+            });
+        }
+        localStorage.setItem(THEME_KEY, theme);
+    }
+
+    function toggleTheme() {
+        var isDark =
+            document.documentElement.getAttribute("data-theme") === "dark";
+        setTheme(isDark ? "light" : "dark");
+    }
+
+    var saved = localStorage.getItem(THEME_KEY);
+    setTheme(saved === "dark" ? "dark" : "light");
+
+    buttons.forEach(function (btn) {
+        if (btn) {
+            btn.addEventListener("click", toggleTheme);
+        }
+    });
+})();
+</script>
 
 </body>
 </html>
+
